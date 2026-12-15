@@ -330,7 +330,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 .totem { width: 78%; flex: 1; min-height: 0; background: #000; border: 7px solid #222220; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
 .totem canvas { display: block; width: 100%; height: 100%; }
 .totem-base { width: 46%; height: 12px; background: #222220; border-radius: 0 0 8px 8px; }
-.features .feature h3 { font-family: var(--display); font-size: 1.2rem; }
 .formats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 900px) { .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .formats { grid-template-columns: minmax(0, 1fr); } }
@@ -449,26 +448,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <p class="lead">El resultado se puede proyectar, ver en pantallas grandes, repartir en varias pantallas o adaptar a cualquier formato.</p>
     </div>
     <div class="formats">
-      <div class="format"><div class="pic"><canvas data-demo="f-proy" width="640" height="480"></canvas></div><h3>proyección</h3><p>Sobre una pared, una fachada o una pantalla de cine. Fondo negro para que solo se vea el trazo.</p></div>
+      <div class="format"><div class="pic"><canvas data-demo="f-proy" width="640" height="480"></canvas></div><h3>proyección</h3><p>Sobre una pared, una fachada o una pantalla de cine. Cada dibujo sale con el color de fondo que eligió quien lo hizo.</p></div>
       <div class="format"><div class="pic"><canvas data-demo="f-led" width="640" height="480"></canvas></div><h3>pantallas grandes</h3><p>Pantallas LED, teles o monitores en un escenario, un hall o un escaparate.</p></div>
       <div class="format"><div class="pic"><canvas data-demo="f-multi" width="640" height="480"></canvas></div><h3>multipantalla</h3><p>Varias pantallas a la vez, cada una con su propia secuencia de dibujos.</p></div>
       <div class="format"><div class="pic"><canvas data-demo="f-vert" width="640" height="480"></canvas></div><h3>cualquier formato</h3><p>Horizontal, vertical, cuadrado o mapping: los dibujos son vectores y se adaptan a cualquier tamaño.</p></div>
-    </div>
-  </section>
-
-  <section class="wrap" aria-labelledby="funciones">
-    <div class="section-head">
-      <h2 id="funciones">herramientas <em>para el evento</em></h2>
-    </div>
-    <div class="features">
-      <div class="feature"><h3>moderación al momento</h3><p>Desde el admin se oculta o borra cualquier dibujo y sale de la pantalla en unos segundos.</p></div>
-      <div class="feature"><h3>efectos en vivo</h3><p>Velocidad del trazo, rotación 3D, ola, zoom y nombre sí o no, cambiados desde el admin sin parar la muestra.</p></div>
-      <div class="feature"><h3>funciona sin wifi</h3><p>Si se cae la conexión, el player sigue en bucle con los dibujos que ya tenía.</p></div>
-      <div class="feature"><h3>dibujos en vectores</h3><p>Cada dibujo se descarga en SVG, listo para imprimir, cortar con láser o llevar a MadMapper.</p></div>
-      <div class="feature"><h3>modo aleatorio</h3><p>Los nuevos siempre salen primero; después, el resto en orden aleatorio sin repetir.</p></div>
-      <div class="feature"><h3>galería y exportación</h3><p>Todos los dibujos con su nombre, buscables, y exportables al terminar el evento.</p></div>
-      <div class="feature"><h3>un QR por evento</h3><p>Cada evento tiene su propio enlace, su QR y su muestra.</p></div>
-      <div class="feature destacada"><h3>¿quieres algo más?</h3><p>dibus es desarrollo propio: se puede adaptar a la gráfica de tu marca, a un formato de pantalla especial o a una dinámica nueva.</p></div>
     </div>
   </section>
 
@@ -528,13 +511,13 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   const S = (color, width, pts) => ({ color, width, pts: jit(pts) });
 
   const DRAWINGS = [
-    { name: "Marta", strokes: [
+    { name: "Marta", bg: "#2f5bff", strokes: [
       S("#ffe600", 0.03, circle(0.5, 0.5, 0.17, 60)),
       ...Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * TAU; return S("#ff8a00", 0.022, line([[0.5 + Math.cos(a) * 0.24, 0.5 + Math.sin(a) * 0.24], [0.5 + Math.cos(a) * 0.36, 0.5 + Math.sin(a) * 0.36]], 8)); }),
       S("#ffffff", 0.02, circle(0.44, 0.46, 0.018, 16)), S("#ffffff", 0.02, circle(0.56, 0.46, 0.018, 16)),
       S("#ffffff", 0.02, circle(0.5, 0.5, 0.08, 24, 0.35, 0.3)),
     ] },
-    { name: "Leo", strokes: [
+    { name: "Leo", bg: "#ffffff", strokes: [
       S("#22ff55", 0.025, line([[0.5, 0.9], [0.5, 0.52]], 20)),
       S("#22ff55", 0.022, circle(0.42, 0.72, 0.07, 24, -0.3, 0.5, 0.035)),
       ...Array.from({ length: 7 }, (_, i) => { const a = (i / 7) * TAU - Math.PI / 2; return S(["#ff2dd8", "#ff2d2d", "#ff8a00"][i % 3], 0.026, circle(0.5 + Math.cos(a) * 0.12, 0.38 + Math.sin(a) * 0.12, 0.07, 30)); }),
@@ -548,9 +531,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       S("#ffe600", 0.02, line([[0.6, 0.58], [0.69, 0.58], [0.69, 0.66], [0.6, 0.66], [0.6, 0.58]], 6)),
       S("#ff2d2d", 0.02, circle(0.8, 0.18, 0.06, 30)),
     ] },
-    { name: "Inés", strokes: [
+    { name: "Inés", bg: "#ffe600", strokes: [
       S("#ff2dd8", 0.03, Array.from({ length: 81 }, (_, i) => { const t = (i / 80) * TAU; return [0.5 + 0.28 * Math.pow(Math.sin(t), 3), 0.52 - 0.022 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; })),
-      S("#ffffff", 0.016, Array.from({ length: 61 }, (_, i) => { const t = (i / 60) * TAU; return [0.5 + 0.16 * Math.pow(Math.sin(t), 3), 0.5 - 0.0125 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; })),
+      S("#ff2d2d", 0.016, Array.from({ length: 61 }, (_, i) => { const t = (i / 60) * TAU; return [0.5 + 0.16 * Math.pow(Math.sin(t), 3), 0.5 - 0.0125 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; })),
     ] },
     { name: "Bruno", strokes: [
       S("#2f5bff", 0.026, circle(0.45, 0.5, 0.24, 50, 0, 1, 0.14)),
@@ -559,21 +542,21 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       S("#00e5ff", 0.016, circle(0.24, 0.3, 0.025, 14)), S("#00e5ff", 0.016, circle(0.18, 0.2, 0.018, 14)),
       S("#ffe600", 0.016, line([[0.42, 0.4], [0.5, 0.5], [0.42, 0.6]], 8)),
     ] },
-    { name: "Nora", strokes: [
+    { name: "Nora", bg: "#ffffff", strokes: [
       S("rainbow", 0.03, Array.from({ length: 160 }, (_, i) => { const t = i / 159; const a = t * TAU * 3.2; const r = 0.02 + t * 0.32; return [0.5 + Math.cos(a) * r, 0.5 + Math.sin(a) * r]; })),
     ] },
-    { name: "Dani", strokes: [
+    { name: "Dani", bg: "#ff2d2d", strokes: [
       S("#ffe600", 0.028, line(Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + (i / 10) * TAU; const r = i % 2 ? 0.14 : 0.34; return [0.5 + Math.cos(a) * r, 0.52 + Math.sin(a) * r]; }), 6)),
-      S("#ff2d2d", 0.018, circle(0.5, 0.52, 0.05, 20)),
+      S("#ffffff", 0.018, circle(0.5, 0.52, 0.05, 20)),
     ] },
-    { name: "Vera", strokes: [
+    { name: "Vera", bg: "#22ff55", strokes: [
       S("#ff8a00", 0.026, circle(0.5, 0.56, 0.22, 50)),
       S("#ff8a00", 0.026, line([[0.32, 0.42], [0.3, 0.2], [0.44, 0.35]], 10)),
       S("#ff8a00", 0.026, line([[0.56, 0.35], [0.7, 0.2], [0.68, 0.42]], 10)),
-      S("#22ff55", 0.022, circle(0.42, 0.52, 0.025, 14)), S("#22ff55", 0.022, circle(0.58, 0.52, 0.025, 14)),
+      S("#111111", 0.022, circle(0.42, 0.52, 0.025, 14)), S("#111111", 0.022, circle(0.58, 0.52, 0.025, 14)),
       S("#ff2dd8", 0.02, line([[0.48, 0.6], [0.52, 0.6], [0.5, 0.63], [0.48, 0.6]], 4)),
-      S("#ffffff", 0.012, line([[0.36, 0.62], [0.18, 0.58]], 6)), S("#ffffff", 0.012, line([[0.36, 0.65], [0.18, 0.68]], 6)),
-      S("#ffffff", 0.012, line([[0.64, 0.62], [0.82, 0.58]], 6)), S("#ffffff", 0.012, line([[0.64, 0.65], [0.82, 0.68]], 6)),
+      S("#111111", 0.012, line([[0.36, 0.62], [0.18, 0.58]], 6)), S("#111111", 0.012, line([[0.36, 0.65], [0.18, 0.68]], 6)),
+      S("#111111", 0.012, line([[0.64, 0.62], [0.82, 0.58]], 6)), S("#111111", 0.012, line([[0.64, 0.65], [0.82, 0.68]], 6)),
     ] },
   ];
   // longitud de cada trazo para animar "se dibuja solo"
@@ -581,6 +564,8 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     d.total = 0;
     for (const s of d.strokes) { s.len = 0; for (let i = 1; i < s.pts.length; i++) s.len += Math.hypot(s.pts[i][0] - s.pts[i - 1][0], s.pts[i][1] - s.pts[i - 1][1]); d.total += s.len; }
   }
+  const bgOf = (d) => d.bg || "#000000";
+  const isLight = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
   const RAINBOW = ["#ff1a1a", "#ff9900", "#ffff1a", "#1aff1a", "#1affff", "#1a1aff", "#ff1aff"];
 
   // dibuja d en el cuadrado (x, y, size) hasta la fracción p (0..1); fx: efectos del player
@@ -624,16 +609,20 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     const { d, p, a } = state(t, opt.offset || 0);
     const size = Math.min(W, H) * (opt.scale || 0.78);
     c.globalAlpha = Math.max(0, a);
+    c.fillStyle = bgOf(d); c.fillRect(0, 0, W, H);
     const fx = { t };
     if (opt.fx === "rot") fx.scaleX = Math.cos(t * 0.9);
     if (opt.fx === "wave") fx.wave = true;
     if (opt.fx === "zoom") fx.zoom = 0.85 + 0.25 * Math.min(1, (t % CYCLE) / CYCLE);
     drawDrawing(c, d, (W - size) / 2, (H - size) / 2 - (opt.names ? H * 0.03 : 0), size, p, fx);
-    if (opt.names) { c.fillStyle = "#fff"; c.font = `600 ${Math.round(H * 0.035)}px Inter, system-ui, sans-serif`; c.textAlign = "center"; c.fillText(d.name, W / 2, H * 0.93); }
+    if (opt.names) { c.fillStyle = isLight(bgOf(d)) ? "rgba(0,0,0,.7)" : "rgba(255,255,255,.8)"; c.font = `600 ${Math.round(H * 0.035)}px Inter, system-ui, sans-serif`; c.textAlign = "center"; c.fillText(d.name, W / 2, H * 0.93); }
     c.globalAlpha = 1;
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
 
+  // orden del muro sin dibujos iguales al lado
+  const MURO_W = [0, 1, 2, 3, 4, 5, 4, 6, 7, 5, 0, 1, 2, 3, 0, 6, 7, 4];
+  const MURO_S = [0, 1, 2, 3, 4, 5, 6, 7, 2, 3, 0, 1, 6, 7, 4, 5];
   const DEMOS = {
     solo: (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true }); },
     player: (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true, fx: playerFx }); },
@@ -649,21 +638,23 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     },
     muro: (c, W, H, t) => {
       c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
-      const cols = 6, rows = 3, cw = W / cols, ch = H / rows, size = Math.min(cw, ch) * 0.86;
+      const wide = W / H > 1.4, cols = wide ? 6 : 4, rows = wide ? 3 : 4, cw = W / cols, ch = H / rows, tile = Math.min(cw, ch) * 0.92, size = tile * 0.9;
       const k = Math.floor(t / CYCLE), local = (t % CYCLE) / DRAW_S;
       for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
-        const idx = r * cols + q, d = DRAWINGS[(idx + k) % DRAWINGS.length];
+        const idx = r * cols + q, d = DRAWINGS[((wide ? MURO_W : MURO_S)[idx] + k) % DRAWINGS.length];
         const isNew = idx === (k * 5) % (cols * rows);
-        drawDrawing(c, d, q * cw + (cw - size) / 2, r * ch + (ch - size) / 2, size, isNew && !reduce ? Math.min(1, local) : 1);
+        const tx = q * cw + (cw - tile) / 2, ty = r * ch + (ch - tile) / 2;
+        rr(c, tx, ty, tile, tile, tile * 0.05); c.fillStyle = bgOf(d); c.fill();
+        drawDrawing(c, d, tx + (tile - size) / 2, ty + (tile - size) / 2, size, isNew && !reduce ? Math.min(1, local) : 1);
       }
     },
     phone: (c, W, H, t) => {
-      c.fillStyle = "#111"; c.fillRect(0, 0, W, H);
       const { d, p } = state(t * 0.8, 5); const size = W * 0.96;
+      c.fillStyle = bgOf(d); c.fillRect(0, 0, W, H);
       drawDrawing(c, d, (W - size) / 2, (H - size) / 2, size, p);
       // la "yema del dedo" en la punta del trazo
     },
-    still: (c, W, H) => { c.fillStyle = "#111"; c.fillRect(0, 0, W, H); drawDrawing(c, DRAWINGS[7], W * 0.04, H * 0.04, W * 0.92); },
+    still: (c, W, H) => { c.fillStyle = bgOf(DRAWINGS[7]); c.fillRect(0, 0, W, H); drawDrawing(c, DRAWINGS[7], W * 0.04, H * 0.04, W * 0.92); },
     "f-proy": (c, W, H, t) => {
       c.fillStyle = "#2a2a2a"; c.fillRect(0, 0, W, H);
       const g = c.createRadialGradient(W / 2, H * 0.45, 10, W / 2, H * 0.45, W * 0.55); g.addColorStop(0, "#0d0d0d"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(W * 0.08, H * 0.1, W * 0.84, H * 0.62);
