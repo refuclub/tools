@@ -313,19 +313,45 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 .slide canvas, .stage-dark canvas { display: block; width: 100%; height: 100%; }
 .slide figcaption { position: absolute; left: 16px; top: 14px; font-size: 0.82rem; font-weight: 600; color: #111; background: var(--accent); padding: 5px 11px; border-radius: 99px; }
 .stage-dark { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22); }
-.draw-pad { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 0 10px 12px; }
-.draw-canvas { flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; background: #111; }
-.draw-canvas canvas { display: block; width: 100%; height: 100%; }
-.palette { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
-.palette i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #444; }
-.palette i.on { outline: 2px solid #fff; outline-offset: 1px; }
-.palette i.rainbow { background: linear-gradient(90deg, #ff1a1a, #ff9900, #ffff1a, #1aff1a, #1affff, #1a1aff, #ff1aff); }
-.send-pad { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; }
-.send-pad .mini { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #111; }
-.send-pad .mini canvas { display: block; width: 100%; height: 100%; }
-.send-pad .field { background: #1c1c1a; border-radius: 9px; padding: 9px 10px; font-size: 11px; color: #ddd; }
-.send-pad .field span { color: #888; }
-.send-pad .btn { background: var(--accent); color: #111; font-weight: 700; font-size: 11px; text-align: center; padding: 9px; border-radius: 99px; }
+/* móviles de los pasos 2 y 3: la interfaz real de dibus dentro del navegador */
+.browser-screen { position: absolute; inset: 5%; border-radius: 16px; overflow: hidden; background: #353535; display: flex; flex-direction: column; }
+.bs-bar { display: block; width: 100%; height: auto; flex: none; }
+.dbx { position: relative; flex: 1; min-height: 0; background: #000; color: #f2f2f2; font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; gap: 5px; padding: 6px 6px 7px; overflow: hidden; }
+.dbx-h { display: flex; align-items: baseline; justify-content: space-between; flex: none; }
+.dbx-h b { color: #faff00; font-size: 10px; font-weight: 800; }
+.dbx-h span { color: #8a8a8a; font-size: 5.5px; }
+.dbx-stage { flex: 1; min-height: 0; display: grid; place-items: center; }
+.dbx-canvas { width: 100%; aspect-ratio: 1; border: 1px solid #2a2a2a; border-radius: 4px; overflow: hidden; background: #000; }
+.dbx-canvas canvas { display: block; width: 100%; height: 100%; }
+.dbx-tools { flex: none; background: #111; border: 1px solid #2a2a2a; border-radius: 8px; padding: 5px; display: grid; gap: 5px; }
+.dbx-row { display: flex; align-items: center; gap: 4px; }
+.dbx-sw { display: flex; flex: 1; justify-content: space-between; align-items: center; }
+.dbx-sw i { width: 11px; height: 11px; border-radius: 50%; flex: none; position: relative; }
+.dbx-sw i.on::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid #fff; }
+.dbx-sw i.dk { border: 1px solid #444; }
+.dbx-sw.bgs i { width: 8px; height: 8px; }
+.dbx-sw .wheel { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); display: grid; place-items: center; color: #fff; font-size: 7px; font-style: normal; font-weight: 700; line-height: 1; }
+.dbx-sw .rb { background: linear-gradient(90deg, #ff1a1a, #ff9900, #ffff1a, #1aff1a, #1affff, #1a1aff, #ff1aff); }
+.dbx-l { color: #8a8a8a; font-size: 5.5px; width: 20px; flex: none; }
+.dbx-range { flex: 1; height: 2px; border-radius: 2px; background: #444; position: relative; }
+.dbx-range b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #faff00; }
+.dbx-range b::after { content: ""; position: absolute; right: -3px; top: -2.5px; width: 7px; height: 7px; border-radius: 50%; background: #faff00; }
+.dbx-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.dbx-tg { display: flex; align-items: center; gap: 3px; border: 1px solid #2a2a2a; border-radius: 99px; padding: 2px 5px 2px 3px; font-size: 5.5px; flex: none; }
+.dbx-tg i { width: 11px; height: 6px; border-radius: 99px; background: #faff00; position: relative; }
+.dbx-tg i::after { content: ""; position: absolute; right: 1px; top: 1px; width: 4px; height: 4px; border-radius: 50%; background: #111; }
+.dbx-v { color: #8a8a8a; font-size: 5.5px; width: 8px; text-align: right; flex: none; }
+.dbx-btns { display: flex; gap: 4px; }
+.dbx-btns span { flex: 1; text-align: center; font-size: 6px; padding: 5px 2px; border-radius: 99px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #8a8a8a; }
+.dbx-btns .pri { background: #faff00; border-color: #faff00; color: #111; font-weight: 700; }
+.dbx-sheet { position: absolute; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); display: flex; align-items: flex-end; padding: 6px; }
+.dbx-card { width: 100%; background: #111; border: 1px solid #2a2a2a; border-radius: 10px; padding: 9px; display: grid; gap: 6px; }
+.dbx-card b { font-size: 11px; }
+.dbx-card small { color: #8a8a8a; font-size: 6px; }
+.dbx-in { border: 1px solid #faff00; border-radius: 6px; padding: 5px 6px; font-size: 7.5px; background: #000; }
+.dbx-in::after { content: ""; display: inline-block; width: 1px; height: 8px; background: #faff00; margin-left: 1px; vertical-align: -1px; animation: dbx-caret 1s steps(1) infinite; }
+@keyframes dbx-caret { 50% { opacity: 0; } }
+.dbx-card .dbx-btns span:first-child { flex: 0 0 34%; }
 .screen-card { aspect-ratio: 9 / 18.5; max-width: 250px; width: 100%; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 .totem { width: 78%; flex: 1; min-height: 0; background: #000; border: 7px solid #222220; border-radius: 8px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
 .totem canvas { display: block; width: 100%; height: 100%; }
@@ -345,6 +371,8 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 .uses b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.25rem; margin-bottom: 4px; }
 .uses span { color: var(--muted); }
 .player-chips { margin-top: 14px; }
+.ejemplo { aspect-ratio: 9 / 16; background: #000; }
+.ejemplo canvas { width: 100%; height: 100%; display: block; }
 </style>
 
 <header class="wrap top">
@@ -394,10 +422,20 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       </div>
       <div class="step">
         <div class="device" aria-hidden="true">
-          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
-          <div class="draw-pad">
-            <div class="draw-canvas"><canvas data-demo="phone" width="460" height="640"></canvas></div>
-            <div class="palette"><i style="background:#fff" class="on"></i><i style="background:#ff2d2d"></i><i style="background:#ff8a00"></i><i style="background:#ffe600"></i><i style="background:#22ff55"></i><i style="background:#00e5ff"></i><i style="background:#2f5bff"></i><i style="background:#ff2dd8"></i><i class="rainbow"></i></div>
+          <div class="browser-screen">
+            <img class="bs-bar" src="assets/navegador-arriba.png" alt="">
+            <div class="dbx" id="dbx-draw">
+              <div class="dbx-h"><b>dibus</b><span>Dibuja con el dedo ✦ y envíalo</span></div>
+              <div class="dbx-stage"><div class="dbx-canvas"><canvas data-demo="phone" width="460" height="460"></canvas></div></div>
+              <div class="dbx-tools">
+                <div class="dbx-row"><div class="dbx-sw pens"><i class="wheel">+</i><i class="dk" style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff2d2d"></i><i style="background:#ff8a00"></i><i style="background:#ffe600"></i><i style="background:#22ff55"></i><i style="background:#00e5ff"></i><i style="background:#2f5bff"></i><i style="background:#ff2dd8"></i><i class="rb"></i></div></div>
+                <div class="dbx-row"><span class="dbx-l">Fondo</span><div class="dbx-sw bgs"><i class="dk" style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff2d2d"></i><i style="background:#ff8a00"></i><i style="background:#ffe600"></i><i style="background:#22ff55"></i><i style="background:#00e5ff"></i><i style="background:#2f5bff"></i><i style="background:#ff2dd8"></i></div></div>
+                <div class="dbx-row"><span class="dbx-l">Grosor</span><div class="dbx-range"><b style="width:62%"></b></div><span class="dbx-dot" style="background:#2f5bff"></span></div>
+                <div class="dbx-row"><span class="dbx-tg"><i></i>Asistido</span><div class="dbx-range"><b style="width:49%"></b></div><span class="dbx-v">49</span></div>
+                <div class="dbx-btns"><span>↶ Deshacer</span><span>Borrar</span><span class="pri">Enviar →</span></div>
+              </div>
+            </div>
+            <img class="bs-bar" src="assets/navegador-abajo.png" alt="">
           </div>
         </div>
         <span class="step-num">2</span>
@@ -406,16 +444,33 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       </div>
       <div class="step">
         <div class="device" aria-hidden="true">
-          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
-          <div class="send-pad">
-            <div class="mini"><canvas data-demo="still" width="400" height="400"></canvas></div>
-            <div class="field"><span>Nombre o usuario</span></div>
-            <div class="btn">Enviar dibujo</div>
+          <div class="browser-screen">
+            <img class="bs-bar" src="assets/navegador-arriba.png" alt="">
+            <div class="dbx">
+              <div class="dbx-h"><b>dibus</b><span>Dibuja con el dedo ✦ y envíalo</span></div>
+              <div class="dbx-stage"><div class="dbx-canvas"><canvas data-demo="still" width="400" height="400"></canvas></div></div>
+              <div class="dbx-tools">
+                <div class="dbx-row"><div class="dbx-sw pens"><i class="wheel">+</i><i class="dk" style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff2d2d"></i><i style="background:#ff8a00"></i><i style="background:#ffe600"></i><i style="background:#22ff55"></i><i style="background:#00e5ff"></i><i style="background:#2f5bff"></i><i style="background:#ff2dd8"></i><i class="rb"></i></div></div>
+                <div class="dbx-row"><span class="dbx-l">Fondo</span><div class="dbx-sw bgs"><i class="dk" style="background:#000"></i><i style="background:#fff"></i><i style="background:#ff2d2d"></i><i style="background:#ff8a00"></i><i style="background:#ffe600"></i><i style="background:#22ff55"></i><i style="background:#00e5ff"></i><i style="background:#2f5bff"></i><i style="background:#ff2dd8"></i></div></div>
+                <div class="dbx-row"><span class="dbx-l">Grosor</span><div class="dbx-range"><b style="width:62%"></b></div><span class="dbx-dot" style="background:#2f5bff"></span></div>
+                <div class="dbx-row"><span class="dbx-tg"><i></i>Asistido</span><div class="dbx-range"><b style="width:49%"></b></div><span class="dbx-v">49</span></div>
+                <div class="dbx-btns"><span>↶ Deshacer</span><span>Borrar</span><span class="pri">Enviar →</span></div>
+              </div>
+              <div class="dbx-sheet">
+                <div class="dbx-card">
+                  <b>¿Cómo te llamas?</b>
+                  <small>Tu nombre aparecerá junto a tu dibujo.</small>
+                  <div class="dbx-in">Vera</div>
+                  <div class="dbx-btns"><span>Volver</span><span class="pri">Enviar dibujo</span></div>
+                </div>
+              </div>
+            </div>
+            <img class="bs-bar" src="assets/navegador-abajo.png" alt="">
           </div>
         </div>
         <span class="step-num">3</span>
         <h3>Envíalo a la galería</h3>
-        <p>Con tu nombre o usuario. El dibujo se guarda en vectores, trazo a trazo.</p>
+        <p>Escribe tu nombre o usuario y envíalo. El dibujo se guarda en vectores, trazo a trazo.</p>
       </div>
       <div class="step">
         <div class="screen-card" aria-hidden="true">
@@ -425,6 +480,17 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <h3>Míralo aparecer</h3>
         <p>En segundos entra en la muestra y se dibuja solo en la pantalla grande, junto a los del resto.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="ejemplos">
+    <div class="section-head">
+      <h2 id="ejemplos">ejemplos</h2>
+    </div>
+    <div class="ejemplos">
+        <figure class="ejemplo"><video src="assets/ejemplo-1.mp4" poster="assets/ejemplo-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Una pantalla vertical, un portátil y una tablet mostrando a la vez dibujos que se trazan solos, cada uno con su color de fondo"></video></figure>
+        <figure class="ejemplo"><canvas data-demo="solo-v" width="576" height="1024" role="img" aria-label="Pantalla vertical con un dibujo que se traza solo"></canvas></figure>
+        <figure class="ejemplo"><canvas data-demo="muro" width="576" height="1024" role="img" aria-label="Pantalla vertical con un muro de dibujos de colores"></canvas></figure>
     </div>
   </section>
 
@@ -620,12 +686,31 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
 
+  // paso 2: la paleta marca el color del trazo y el fondo del dibujo que se está haciendo
+  const PEN_KEYS = ["wheel", "#000000", "#ffffff", "#ff2d2d", "#ff8a00", "#ffe600", "#22ff55", "#00e5ff", "#2f5bff", "#ff2dd8", "rainbow"];
+  const BG_KEYS = ["#000000", "#ffffff", "#ff2d2d", "#ff8a00", "#ffe600", "#22ff55", "#00e5ff", "#2f5bff", "#ff2dd8"];
+  const dbx = document.getElementById("dbx-draw");
+  let paletteKey = "";
+  function syncPalette(d, p) {
+    if (!dbx) return;
+    let left = p * d.total, col = d.strokes[0].color;
+    for (const st of d.strokes) { col = st.color; left -= st.len; if (left <= 0) break; }
+    const key = col + "|" + bgOf(d);
+    if (key === paletteKey) return;
+    paletteKey = key;
+    let pi = PEN_KEYS.indexOf(col); if (pi < 0) pi = 0;
+    dbx.querySelectorAll(".pens i").forEach((el, i) => el.classList.toggle("on", i === pi));
+    const bi = BG_KEYS.indexOf(bgOf(d));
+    dbx.querySelectorAll(".bgs i").forEach((el, i) => el.classList.toggle("on", i === bi));
+    dbx.querySelector(".dbx-dot").style.background = col === "rainbow" ? "linear-gradient(90deg, #ff1a1a, #ffff1a, #1aff1a, #1affff, #1a1aff, #ff1aff)" : col;
+  }
   // orden del muro sin dibujos iguales al lado
   const MURO_W = [0, 1, 2, 3, 4, 5, 4, 6, 7, 5, 0, 1, 2, 3, 0, 6, 7, 4];
   const MURO_S = [0, 1, 2, 3, 4, 5, 6, 7, 2, 3, 0, 1, 6, 7, 4, 5];
   const DEMOS = {
     solo: (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true }); },
     player: (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true, fx: playerFx }); },
+    "solo-v": (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true, offset: 4 }); },
     tv: (c, W, H, t) => { c.fillStyle = "#000"; c.fillRect(0, 0, W, H); single(c, W, H, t, { names: true, offset: 2 }); },
     multi: (c, W, H, t) => {
       c.fillStyle = "#1b1b1b"; c.fillRect(0, 0, W, H);
@@ -638,10 +723,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     },
     muro: (c, W, H, t) => {
       c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
-      const wide = W / H > 1.4, cols = wide ? 6 : 4, rows = wide ? 3 : 4, cw = W / cols, ch = H / rows, tile = Math.min(cw, ch) * 0.92, size = tile * 0.9;
+      const wide = W / H > 1.4, tall = H / W > 1.4, cols = wide ? 6 : tall ? 3 : 4, rows = wide ? 3 : tall ? 6 : 4, cw = W / cols, ch = H / rows, tile = Math.min(cw, ch) * 0.92, size = tile * 0.9;
       const k = Math.floor(t / CYCLE), local = (t % CYCLE) / DRAW_S;
       for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
-        const idx = r * cols + q, d = DRAWINGS[((wide ? MURO_W : MURO_S)[idx] + k) % DRAWINGS.length];
+        const idx = r * cols + q, d = DRAWINGS[((wide ? MURO_W[idx] : tall ? idx : MURO_S[idx]) + k) % DRAWINGS.length];
         const isNew = idx === (k * 5) % (cols * rows);
         const tx = q * cw + (cw - tile) / 2, ty = r * ch + (ch - tile) / 2;
         rr(c, tx, ty, tile, tile, tile * 0.05); c.fillStyle = bgOf(d); c.fill();
@@ -652,6 +737,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       const { d, p } = state(t * 0.8, 5); const size = W * 0.96;
       c.fillStyle = bgOf(d); c.fillRect(0, 0, W, H);
       drawDrawing(c, d, (W - size) / 2, (H - size) / 2, size, p);
+      syncPalette(d, p);
       // la "yema del dedo" en la punta del trazo
     },
     still: (c, W, H) => { c.fillStyle = bgOf(DRAWINGS[7]); c.fillRect(0, 0, W, H); drawDrawing(c, DRAWINGS[7], W * 0.04, H * 0.04, W * 0.92); },
