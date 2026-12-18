@@ -866,7 +866,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     const hero = document.getElementById("hero");
     document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
       document.querySelectorAll(".chip[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      hero.contentWindow.postMessage({ refuCamMode: btn.dataset.mode }, PLAYER_ORIGIN);
+      // el player lee ?mode= al cargar: se vuelve a abrir con el modo elegido
+      const u = new URL(hero.src);
+      u.searchParams.set("mode", btn.dataset.mode);
+      hero.src = u.href;
     }));
     // escenas: las fotos visibles del evento REFU; si no se pueden leer, las de ejemplo
     try {
