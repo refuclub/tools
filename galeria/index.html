@@ -389,18 +389,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.62) 100%);
   box-shadow: inset 0 0 9cqmin rgba(0, 0, 0, 0.75);
 }
-.tvx-osd {
-  position: absolute;
-  top: 6cqmin;
-  right: 7cqmin;
-  font: 700 7.5cqmin/1 ui-monospace, "Courier New", monospace;
-  letter-spacing: 0.4cqmin;
-  color: #8dff6e;
-  text-shadow:
-    0 0 1.4cqmin rgba(141, 255, 110, 0.85),
-    0.35cqmin 0 0 rgba(255, 0, 90, 0.55),
-    -0.35cqmin 0 0 rgba(0, 170, 255, 0.55);
-}
 .tvx-name {
   position: absolute;
   left: 6cqmin;
@@ -413,29 +401,81 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     0.25cqmin 0 0 rgba(255, 0, 90, 0.6),
     -0.25cqmin 0 0 rgba(0, 170, 255, 0.6);
 }
-/* cambio de canal: se apaga en una raya, nieve, y la foto nueva entra rodando */
+/* movimiento suave mientras se ve la foto */
+.tvx-move {
+  position: absolute;
+  inset: 0;
+}
+.tvx-move.drift {
+  animation: xtvDrift 4.8s ease-in-out both;
+}
+/* cambio de canal: un temblor corto con los colores separados, sin nieve */
 .tvx-screen.is-off .tvx-pic {
-  animation: xtvOff 0.2s ease-in both;
-}
-.tvx-screen.is-snow .tvx-pic {
-  opacity: 0;
-}
-.tvx-screen.is-snow .tvx-snow {
-  opacity: 1;
+  animation: xtvShakeOut 0.22s steps(1) both;
 }
 .tvx-screen.is-on .tvx-pic {
-  animation: xtvOn 0.6s ease-out both;
+  animation: xtvShakeIn 0.45s ease-out both;
 }
-.tvx-screen.is-on .tvx-snow {
-  animation:
-    xtvSnow 0.32s steps(6) infinite,
-    xtvSnowOut 0.6s ease-out both;
+.tvx-screen.is-off .tvx-r {
+  animation: xtvSplitR 0.22s steps(1) both;
+}
+.tvx-screen.is-off .tvx-b {
+  animation: xtvSplitB 0.22s steps(1) both;
 }
 .tvx-screen.is-on .tvx-r {
-  animation: xtvOnR 0.6s ease-out both;
+  animation: xtvOnR 0.45s ease-out both;
 }
 .tvx-screen.is-on .tvx-b {
-  animation: xtvOnB 0.6s ease-out both;
+  animation: xtvOnB 0.45s ease-out both;
+}
+@keyframes xtvDrift {
+  from {
+    transform: scale(1.01) translateY(0.8%);
+  }
+  to {
+    transform: scale(1.06) translateY(-1.2%);
+  }
+}
+@keyframes xtvShakeOut {
+  0% {
+    transform: translate(0.8cqmin, -0.4cqmin);
+    filter: brightness(1.25);
+  }
+  25% {
+    transform: translate(-1cqmin, 0.5cqmin);
+  }
+  50% {
+    transform: translate(0.6cqmin, 0.3cqmin) skewX(1deg);
+    filter: brightness(0.8);
+  }
+  75% {
+    transform: translate(-0.5cqmin, -0.3cqmin);
+    filter: brightness(1.15);
+  }
+  100% {
+    transform: none;
+    filter: brightness(0.6);
+  }
+}
+@keyframes xtvShakeIn {
+  0% {
+    transform: translate(-0.9cqmin, 0.5cqmin);
+    filter: brightness(1.3);
+  }
+  20% {
+    transform: translate(0.7cqmin, -0.4cqmin);
+  }
+  40% {
+    transform: translate(-0.4cqmin, 0.2cqmin);
+  }
+  65% {
+    transform: translate(0.2cqmin, 0);
+    filter: brightness(1.05);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
 }
 @keyframes xtvFlicker {
   0% {
@@ -468,14 +508,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     background-position: 13cqmin 29cqmin;
   }
 }
-@keyframes xtvSnowOut {
-  from {
-    opacity: 0.75;
-  }
-  to {
-    opacity: 0.07;
-  }
-}
 @keyframes xtvRoll {
   from {
     transform: translateY(0);
@@ -484,48 +516,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     transform: translateY(440%);
   }
 }
-@keyframes xtvOff {
-  0% {
-    transform: none;
-    filter: brightness(1);
-    opacity: 1;
-  }
-  55% {
-    transform: scale(1, 0.012);
-    filter: brightness(4);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0, 0.006);
-    filter: brightness(6);
-    opacity: 0;
-  }
-}
-@keyframes xtvOn {
-  0% {
-    transform: translateY(-38%) scaleY(1.15);
-    filter: brightness(1.9) contrast(1.4);
-    opacity: 0.35;
-  }
-  30% {
-    transform: translateY(12%);
-    opacity: 1;
-  }
-  55% {
-    transform: translateY(-4%) skewX(-1.5deg);
-  }
-  78% {
-    transform: translateY(1.2%);
-    filter: brightness(1.1) contrast(1.1);
-  }
-  100% {
-    transform: none;
-    filter: none;
-  }
-}
 @keyframes xtvOnR {
   from {
-    transform: translateX(2.6cqmin);
+    transform: translateX(1.3cqmin);
   }
   to {
     transform: translateX(0.18cqmin);
@@ -533,7 +526,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 }
 @keyframes xtvOnB {
   from {
-    transform: translateX(-2.6cqmin);
+    transform: translateX(-1.3cqmin);
   }
   to {
     transform: translateX(-0.18cqmin);
@@ -772,7 +765,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   <section class="wrap" aria-labelledby="tv">
     <div class="section-head">
       <h2 id="tv">tv</h2>
-      <p class="lead">Prueba del modo TV con las fotos del slider: tele de tubo de los 80, glitches de vez en cuando y cambio de canal entre foto y foto.</p>
+      <p class="lead">Prueba del modo TV con las fotos del slider: tele de tubo de los 80, glitches de vez en cuando y un temblor al cambiar de foto.</p>
     </div>
     <div class="tvx" id="tvx" role="img" aria-label="Fotos del slider en una tele de los 80 con glitches y cambio de canal">
       <svg class="tvx-defs" aria-hidden="true">
@@ -780,9 +773,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <filter id="tvx-fg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
         <filter id="tvx-fb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
       </svg>
-      <div class="tvx-screen is-snow">
+      <div class="tvx-screen">
         <div class="tvx-pic">
           <img class="tvx-bg" alt="">
+          <div class="tvx-move">
           <div class="tvx-rgb">
             <img class="tvx-img tvx-r" alt="" style="filter: url(#tvx-fr)">
             <img class="tvx-img" alt="" style="filter: url(#tvx-fg)">
@@ -790,12 +784,12 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
           <img class="tvx-img tvx-slice tvx-slice1" alt="">
           <img class="tvx-img tvx-slice tvx-slice2" alt="">
+          </div>
         </div>
         <div class="tvx-snow"></div>
         <div class="tvx-lines"></div>
         <div class="tvx-roll"></div>
         <div class="tvx-glass"></div>
-        <span class="tvx-osd" hidden></span>
       </div>
     </div>
     <div class="tvx-bar">
@@ -1349,17 +1343,18 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 (() => {
   const box = document.getElementById("tvx");
   if (!box) return;
-  const screen = box.querySelector(".tvx-screen"), imgs = box.querySelectorAll(".tvx-pic img"), osd = box.querySelector(".tvx-osd");
+  const screen = box.querySelector(".tvx-screen"), move = box.querySelector(".tvx-move"), imgs = box.querySelectorAll(".tvx-pic img");
   const photos = [...document.querySelectorAll("#slides img")].map((im) => im.getAttribute("src"));
-  const SECONDS = 4, OFF = 200, SNOW = 450, ON = 600, GLITCH = 340;
-  // nieve: ruido gris con rayas horizontales
+  const SECONDS = 4, OFF = 220, ON = 450, GLITCH = 340;
+  // grano fino de la tele: ruido gris con rayas horizontales
   const c = document.createElement("canvas"); c.width = 320; c.height = 180;
   const x = c.getContext("2d"), d = x.createImageData(320, 180);
   for (let y = 0; y < 180; y++) { const row = Math.random() * 70 - 20; for (let i = 0; i < 320; i++) { const v = Math.max(0, Math.min(255, Math.random() * 230 + row)), k = (y * 320 + i) * 4; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255; } }
   x.putImageData(d, 0, 0);
   box.style.setProperty("--noise", `url(${c.toDataURL()})`);
-  let idx = -1, ch = 2 + Math.floor(Math.random() * 6), busy = false, timer = 0, glitchT = 0, osdT = 0;
-  const phase = (p) => { screen.classList.remove("is-off", "is-snow", "is-on"); if (p) screen.classList.add("is-" + p); };
+  move.style.setProperty("animation-duration", `${SECONDS + ON / 1000 + 0.3}s`);
+  let idx = -1, busy = false, timer = 0, glitchT = 0;
+  const phase = (p) => { screen.classList.remove("is-off", "is-on"); if (p) screen.classList.add("is-" + p); };
   const load = (src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = src; });
   const glitchLoop = () => { clearTimeout(glitchT); glitchT = setTimeout(() => { if (!busy) { screen.classList.add("tvx-glitch"); setTimeout(() => screen.classList.remove("tvx-glitch"), GLITCH); } glitchLoop(); }, 3000 + Math.random() * 6000); };
   async function next() {
@@ -1370,14 +1365,12 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     await load(src);
     const tune = () => {
       imgs.forEach((im) => (im.src = src));
-      ch = ch >= 96 ? 2 : ch + 1 + Math.floor(Math.random() * 3);
-      osd.textContent = "CH " + String(ch).padStart(2, "0"); osd.hidden = false;
-      clearTimeout(osdT); osdT = setTimeout(() => (osd.hidden = true), 2600);
-      phase("snow");
-      setTimeout(() => phase("on"), SNOW);
-      setTimeout(() => { phase(null); busy = false; timer = setTimeout(next, SECONDS * 1000); }, SNOW + ON);
+      // el movimiento suave vuelve a empezar con cada foto
+      move.classList.remove("drift"); void move.offsetWidth; move.classList.add("drift");
+      phase("on");
+      setTimeout(() => { phase(null); busy = false; timer = setTimeout(next, SECONDS * 1000); }, ON);
     };
-    if (idx > 0 || imgs[0].getAttribute("src")) { phase("off"); setTimeout(tune, OFF); } else tune();
+    if (imgs[0].getAttribute("src")) { phase("off"); setTimeout(tune, OFF); } else tune();
   }
   document.getElementById("tvx-next").addEventListener("click", next);
   // empieza cuando se ve
