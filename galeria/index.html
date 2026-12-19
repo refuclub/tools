@@ -427,35 +427,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     transform: scale(1.06);
   }
 }
-/* al cambiar de canal: franjas de la imagen desplazadas y una banda de ruido que baja, como una cinta vieja */
-.tvx-track {
-  display: none;
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  top: -18%;
-  height: 18%;
-  pointer-events: none;
-  background-image: var(--noise);
-  background-size: 34cqmin 9cqmin;
-  mix-blend-mode: screen;
-  opacity: 0.55;
-  filter: contrast(1.8);
-}
-.tvx-screen.changing .tvx-track {
-  display: block;
-  animation:
-    xtvTrack 0.67s linear both,
-    xtvSnow 0.2s steps(4) infinite;
-}
-@keyframes xtvTrack {
-  from {
-    transform: translateY(0) skewX(-4deg);
-  }
-  to {
-    transform: translateY(680%) skewX(4deg);
-  }
-}
 @keyframes xtvShakeOut {
   0% {
     transform: translate(0.8cqmin, -0.4cqmin);
@@ -747,8 +718,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <filter id="tvx-warp" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
           <feTurbulence id="tvx-turb" type="fractalNoise" baseFrequency="0.004 0.045" numOctaves="2" seed="3" result="n"/>
           <feDisplacementMap id="tvx-dm1" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feImage id="tvx-map" preserveAspectRatio="xMidYMid slice" result="m"/>
-          <feDisplacementMap id="tvx-dm2" in="d" in2="m" scale="0" xChannelSelector="R" yChannelSelector="B"/>
+          <feDisplacementMap id="tvx-dm2" in="d" in2="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="B"/>
         </filter>
       </svg>
       <div class="tvx-screen">
@@ -765,7 +735,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <div class="tvx-snow"></div>
         <div class="tvx-lines"></div>
         <div class="tvx-roll"></div>
-        <div class="tvx-track"></div>
         <div class="tvx-glass"></div>
       </div>
     </div>
@@ -1334,13 +1303,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   const phase = (p) => { screen.classList.remove("is-off", "is-on"); if (p) screen.classList.add("is-" + p); };
   const load = (src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = src; });
   // distorsión ondulada: ruido fractal y la propia foto empujan la imagen; sube y baja en "ms"
-  const turb = document.getElementById("tvx-turb"), dm1 = document.getElementById("tvx-dm1"), dm2 = document.getElementById("tvx-dm2"), map = document.getElementById("tvx-map");
+  const turb = document.getElementById("tvx-turb"), dm1 = document.getElementById("tvx-dm1"), dm2 = document.getElementById("tvx-dm2");
   let warpId = 0;
   const warp = (ms, amp) => {
     const id = ++warpId, t0 = performance.now(), w = box.clientWidth / 820;
-    // la foto que empuja la imagen, al 200% y centrada
-    const mw = move.clientWidth, mh = move.clientHeight;
-    for (const [k, v] of [["x", -mw / 2], ["y", -mh / 2], ["width", mw * 2], ["height", mh * 2]]) map.setAttribute(k, String(Math.round(v)));
     screen.classList.add("warping");
     const step = (now) => {
       if (id !== warpId) return;
@@ -1354,18 +1320,17 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     };
     requestAnimationFrame(step);
   };
-  const glitchLoop = () => { clearTimeout(glitchT); glitchT = setTimeout(() => { if (!busy) { screen.classList.add("tvx-glitch"); warp(GLITCH + 120, 0.45); setTimeout(() => screen.classList.remove("tvx-glitch"), GLITCH); } glitchLoop(); }, 3000 + Math.random() * 6000); };
+  const glitchLoop = () => { clearTimeout(glitchT); glitchT = setTimeout(() => { if (!busy) { screen.classList.add("tvx-glitch"); warp(GLITCH + 120, 0.6); setTimeout(() => screen.classList.remove("tvx-glitch"), GLITCH); } glitchLoop(); }, 3000 + Math.random() * 6000); };
   async function next() {
     if (busy || !photos.length) return;
     busy = true; clearTimeout(timer);
     screen.classList.remove("changing"); void screen.offsetWidth; screen.classList.add("changing");
-    warp(OFF + ON + 120, 0.85);
+    warp(OFF + ON + 120, 0.7);
     idx = (idx + 1) % photos.length;
     const src = photos[idx];
     await load(src);
     const tune = () => {
       imgs.forEach((im) => (im.src = src));
-      map.setAttribute("href", src);
       // el movimiento suave vuelve a empezar con cada foto
       move.classList.remove("drift"); void move.offsetWidth; move.classList.add("drift");
       phase("on");
