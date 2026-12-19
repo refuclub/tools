@@ -698,9 +698,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <filter id="tvx-fg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
         <filter id="tvx-fb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
         <filter id="tvx-warp" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
-          <feTurbulence id="tvx-turb" type="fractalNoise" baseFrequency="0.004 0.045" numOctaves="2" seed="3" result="n"/>
+          <feTurbulence id="tvx-turb" type="fractalNoise" baseFrequency="0.0028 0.03" numOctaves="2" seed="3" result="n"/>
           <feDisplacementMap id="tvx-dm1" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feTurbulence id="tvx-turb2" type="fractalNoise" baseFrequency="0.0015 0.007" numOctaves="2" seed="7" result="big"/>
+          <feTurbulence id="tvx-turb2" type="fractalNoise" baseFrequency="0.0008 0.004" numOctaves="2" seed="7" result="big"/>
           <feDisplacementMap id="tvx-dm2" in="d" in2="big" scale="0" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </svg>
@@ -1301,7 +1301,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     const step = (now) => {
       if (id !== warpId) return;
       const e = (now - t0) / 1000, k = Math.min(1, (now - t0) / ms), env = ease(k);
-      turb2.setAttribute("baseFrequency", `${(0.0014 + 0.0007 * Math.sin(e * 7 + p1)).toFixed(5)} ${(0.006 + 0.003 * Math.sin(e * 5 + p2)).toFixed(5)}`);
+      turb2.setAttribute("baseFrequency", `${(0.0008 + 0.0004 * Math.sin(e * 7 + p1)).toFixed(5)} ${(0.0035 + 0.0017 * Math.sin(e * 5 + p2)).toFixed(5)}`);
       turb.setAttribute("seed", String(Math.floor(Math.random() * 999)));
       dm1.setAttribute("scale", String(Math.round(amp * 22 * w * env)));
       dm2.setAttribute("scale", String(Math.round(amp * 110 * w * env)));
