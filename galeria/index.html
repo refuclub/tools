@@ -718,7 +718,8 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <filter id="tvx-warp" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
           <feTurbulence id="tvx-turb" type="fractalNoise" baseFrequency="0.004 0.045" numOctaves="2" seed="3" result="n"/>
           <feDisplacementMap id="tvx-dm1" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feDisplacementMap id="tvx-dm2" in="d" in2="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="B"/>
+          <feTurbulence id="tvx-turb2" type="fractalNoise" baseFrequency="0.0015 0.007" numOctaves="2" seed="7" result="big"/>
+          <feDisplacementMap id="tvx-dm2" in="d" in2="big" scale="0" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </svg>
       <div class="tvx-screen">
@@ -1303,18 +1304,21 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   const phase = (p) => { screen.classList.remove("is-off", "is-on"); if (p) screen.classList.add("is-" + p); };
   const load = (src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = src; });
   // distorsión ondulada: ruido fractal y la propia foto empujan la imagen; sube y baja en "ms"
-  const turb = document.getElementById("tvx-turb"), dm1 = document.getElementById("tvx-dm1"), dm2 = document.getElementById("tvx-dm2");
+  const turb2 = document.getElementById("tvx-turb2"), turb = document.getElementById("tvx-turb"), dm1 = document.getElementById("tvx-dm1"), dm2 = document.getElementById("tvx-dm2");
   let warpId = 0;
+  // ruido grande que se va transformando durante la distorsión (empuja la imagen) + un ruido fino que tiembla
   const warp = (ms, amp) => {
     const id = ++warpId, t0 = performance.now(), w = box.clientWidth / 820;
+    const p1 = Math.random() * 6.28, p2 = Math.random() * 6.28;
+    turb2.setAttribute("seed", String(Math.floor(Math.random() * 999)));
     screen.classList.add("warping");
     const step = (now) => {
       if (id !== warpId) return;
-      const k = Math.min(1, (now - t0) / ms), env = Math.sin(k * Math.PI) * (0.75 + Math.random() * 0.25);
+      const e = (now - t0) / 1000, k = Math.min(1, (now - t0) / ms), env = Math.sin(k * Math.PI);
+      turb2.setAttribute("baseFrequency", `${(0.0014 + 0.0007 * Math.sin(e * 7 + p1)).toFixed(5)} ${(0.006 + 0.003 * Math.sin(e * 5 + p2)).toFixed(5)}`);
       turb.setAttribute("seed", String(Math.floor(Math.random() * 999)));
-      turb.setAttribute("baseFrequency", `${(0.002 + Math.random() * 0.004).toFixed(4)} ${(0.02 + Math.random() * 0.06).toFixed(4)}`);
-      dm1.setAttribute("scale", String(Math.round(amp * 70 * w * env)));
-      dm2.setAttribute("scale", String(Math.round(amp * 38 * w * env)));
+      dm1.setAttribute("scale", String(Math.round(amp * 22 * w * env)));
+      dm2.setAttribute("scale", String(Math.round(amp * 110 * w * env)));
       if (k < 1) requestAnimationFrame(step);
       else { dm1.setAttribute("scale", "0"); dm2.setAttribute("scale", "0"); screen.classList.remove("warping"); }
     };
