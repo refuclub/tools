@@ -330,12 +330,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 .tvx-glitch .tvx-pic {
   animation: xtvJitter 0.34s steps(1) both;
 }
-.tvx-glitch .tvx-r {
-  animation: xtvSplitR 0.34s steps(1) both;
-}
-.tvx-glitch .tvx-b {
-  animation: xtvSplitB 0.34s steps(1) both;
-}
 .tvx-glitch .tvx-snow {
   opacity: 0.22;
 }
@@ -406,18 +400,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 }
 .tvx-screen.is-on .tvx-pic {
   animation: xtvShakeIn 0.45s ease-out both;
-}
-.tvx-screen.is-off .tvx-r {
-  animation: xtvSplitR 0.22s steps(1) both;
-}
-.tvx-screen.is-off .tvx-b {
-  animation: xtvSplitB 0.22s steps(1) both;
-}
-.tvx-screen.is-on .tvx-r {
-  animation: xtvOnR 0.45s ease-out both;
-}
-.tvx-screen.is-on .tvx-b {
-  animation: xtvOnB 0.45s ease-out both;
 }
 @keyframes xtvDrift {
   from {
@@ -1306,21 +1288,33 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   // distorsión ondulada: ruido fractal y la propia foto empujan la imagen; sube y baja en "ms"
   const turb2 = document.getElementById("tvx-turb2"), turb = document.getElementById("tvx-turb"), dm1 = document.getElementById("tvx-dm1"), dm2 = document.getElementById("tvx-dm2");
   let warpId = 0;
-  // ruido grande que se va transformando durante la distorsión (empuja la imagen) + un ruido fino que tiembla
+  // ruido grande que se va transformando durante la distorsión (empuja la imagen) + un ruido fino que tiembla;
+  // a la vez, los canales rojo, verde y azul cambian de intensidad y se separan cada uno a su ritmo
+  const chans = [...box.querySelectorAll(".tvx-rgb .tvx-img")]; // r, g, b
+  const ease = (k) => (k < 0.3 ? 1 - Math.pow(1 - k / 0.3, 3) : 0.5 + 0.5 * Math.cos(((k - 0.3) / 0.7) * Math.PI)); // sube rápido, baja suave
+  const restChans = (u) => { chans[0].style.transform = `translateX(${0.18 * u}px)`; chans[2].style.transform = `translateX(${-0.18 * u}px)`; chans.forEach((c) => (c.style.opacity = "")); chans[1].style.transform = ""; };
   const warp = (ms, amp) => {
-    const id = ++warpId, t0 = performance.now(), w = box.clientWidth / 820;
-    const p1 = Math.random() * 6.28, p2 = Math.random() * 6.28;
+    const id = ++warpId, t0 = performance.now(), w = box.clientWidth / 820, u = Math.min(box.clientWidth, box.clientHeight) / 100;
+    const p1 = Math.random() * 6.28, p2 = Math.random() * 6.28, p3 = Math.random() * 6.28;
     turb2.setAttribute("seed", String(Math.floor(Math.random() * 999)));
     screen.classList.add("warping");
     const step = (now) => {
       if (id !== warpId) return;
-      const e = (now - t0) / 1000, k = Math.min(1, (now - t0) / ms), env = Math.sin(k * Math.PI);
+      const e = (now - t0) / 1000, k = Math.min(1, (now - t0) / ms), env = ease(k);
       turb2.setAttribute("baseFrequency", `${(0.0014 + 0.0007 * Math.sin(e * 7 + p1)).toFixed(5)} ${(0.006 + 0.003 * Math.sin(e * 5 + p2)).toFixed(5)}`);
       turb.setAttribute("seed", String(Math.floor(Math.random() * 999)));
       dm1.setAttribute("scale", String(Math.round(amp * 22 * w * env)));
       dm2.setAttribute("scale", String(Math.round(amp * 110 * w * env)));
+      // separación e intensidad de cada canal
+      const sep = amp * env * u;
+      chans[0].style.transform = `translateX(${0.18 * u + 2.2 * Math.sin(e * 9 + p1) * sep}px)`;
+      chans[2].style.transform = `translateX(${-0.18 * u - 2.2 * Math.sin(e * 7 + p2) * sep}px)`;
+      chans[1].style.transform = `translateY(${0.6 * Math.sin(e * 11 + p3) * sep}px)`;
+      chans[0].style.opacity = String(1 - 0.4 * env * (0.5 + 0.5 * Math.sin(e * 13 + p2)));
+      chans[1].style.opacity = String(1 - 0.35 * env * (0.5 + 0.5 * Math.sin(e * 10 + p3)));
+      chans[2].style.opacity = String(1 - 0.4 * env * (0.5 + 0.5 * Math.sin(e * 15 + p1)));
       if (k < 1) requestAnimationFrame(step);
-      else { dm1.setAttribute("scale", "0"); dm2.setAttribute("scale", "0"); screen.classList.remove("warping"); }
+      else { dm1.setAttribute("scale", "0"); dm2.setAttribute("scale", "0"); restChans(u); screen.classList.remove("warping"); }
     };
     requestAnimationFrame(step);
   };
