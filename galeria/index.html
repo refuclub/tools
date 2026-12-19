@@ -430,10 +430,48 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 }
 @keyframes xtvDrift {
   from {
-    transform: scale(1.01) translateY(0.8%);
+    transform: scale(1.1) translateY(3.5%);
   }
   to {
-    transform: scale(1.06) translateY(-1.2%);
+    transform: scale(1.1) translateY(-3.5%);
+  }
+}
+/* al cambiar de canal: franjas de la imagen desplazadas y una banda de ruido que baja, como una cinta vieja */
+.tvx-track {
+  display: none;
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: -18%;
+  height: 18%;
+  pointer-events: none;
+  background-image: var(--noise);
+  background-size: 34cqmin 9cqmin;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  filter: contrast(1.8);
+}
+.tvx-screen.changing .tvx-track {
+  display: block;
+  animation:
+    xtvTrack 0.67s linear both,
+    xtvSnow 0.2s steps(4) infinite;
+}
+.tvx-screen.changing .tvx-slice {
+  display: block;
+}
+.tvx-screen.changing .tvx-slice1 {
+  animation: xtvSlice1 0.67s steps(1) both;
+}
+.tvx-screen.changing .tvx-slice2 {
+  animation: xtvSlice2 0.67s steps(1) both;
+}
+@keyframes xtvTrack {
+  from {
+    transform: translateY(0) skewX(-4deg);
+  }
+  to {
+    transform: translateY(680%) skewX(4deg);
   }
 }
 @keyframes xtvShakeOut {
@@ -765,7 +803,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   <section class="wrap" aria-labelledby="tv">
     <div class="section-head">
       <h2 id="tv">tv</h2>
-      <p class="lead">Prueba del modo TV con las fotos del slider: tele de tubo de los 80, glitches de vez en cuando y un temblor al cambiar de foto.</p>
+      <p class="lead">Prueba del modo TV con las fotos del slider: tele de tubo de los 80, glitches de vez en cuando y la imagen que se descuadra con ruido al cambiar de foto.</p>
     </div>
     <div class="tvx" id="tvx" role="img" aria-label="Fotos del slider en una tele de los 80 con glitches y cambio de canal">
       <svg class="tvx-defs" aria-hidden="true">
@@ -789,6 +827,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <div class="tvx-snow"></div>
         <div class="tvx-lines"></div>
         <div class="tvx-roll"></div>
+        <div class="tvx-track"></div>
         <div class="tvx-glass"></div>
       </div>
     </div>
@@ -1360,6 +1399,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   async function next() {
     if (busy || !photos.length) return;
     busy = true; clearTimeout(timer);
+    screen.classList.remove("changing"); void screen.offsetWidth; screen.classList.add("changing");
     idx = (idx + 1) % photos.length;
     const src = photos[idx];
     await load(src);
@@ -1368,7 +1408,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       // el movimiento suave vuelve a empezar con cada foto
       move.classList.remove("drift"); void move.offsetWidth; move.classList.add("drift");
       phase("on");
-      setTimeout(() => { phase(null); busy = false; timer = setTimeout(next, SECONDS * 1000); }, ON);
+      setTimeout(() => { phase(null); screen.classList.remove("changing"); busy = false; timer = setTimeout(next, SECONDS * 1000); }, ON);
     };
     if (imgs[0].getAttribute("src")) { phase("off"); setTimeout(tune, OFF); } else tune();
   }
